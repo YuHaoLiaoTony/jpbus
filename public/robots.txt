@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Allow: /app
+Disallow: /api/
+Disallow: /tiles/
+
+Sitemap: https://jpbus.ai.mdevs.uk/sitemap.xml

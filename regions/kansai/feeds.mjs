@@ -1,0 +1,187 @@
+export const KANSAI_AREAS = [
+  {
+    id: 'all',
+    nameZh: '全京阪神奈・關西',
+    nameJa: '京阪神・関西全域',
+    nameEn: 'All Kansai',
+    center: [34.6937, 135.5023],
+    zoom: 9,
+  },
+  {
+    id: 'osaka_kyoto',
+    nameZh: '大阪・京都・奈良',
+    nameJa: '大阪・京都・奈良',
+    nameEn: 'Osaka, Kyoto & Nara',
+    center: [34.84, 135.65],
+    zoom: 10,
+  },
+  {
+    id: 'hyogo',
+    nameZh: '神戶・明石・有馬・淡路島',
+    nameJa: '神戸・明石・有馬・淡路島',
+    nameEn: 'Kobe, Akashi & Awaji',
+    center: [34.66, 135.06],
+    zoom: 10,
+  },
+  {
+    id: 'wakayama',
+    nameZh: '高野山・白濱溫泉・熊野古道',
+    nameJa: '高野山・白浜・熊野古道',
+    nameEn: 'Koyasan, Shirahama & Kumano',
+    center: [33.86, 135.58],
+    zoom: 9,
+  },
+];
+
+const ODPT_TOKEN = (process.env.ODPT_ACCESS_TOKEN || '').trim();
+
+export const KANSAI_STATIC_FEEDS = [
+  {
+    id: 'limon_bus',
+    regionId: 'kansai',
+    areaId: 'osaka_kyoto',
+    nameJa: '神姫観光 LIMON GOLDEN ROUTE',
+    nameZh: 'LIMON 觀光直達巴士（大阪・京都・嵐山・伏見稻荷・奈良）',
+    nameEn: 'LIMON Golden Route Bus',
+    color: '#F59E0B',
+    gtfsUrl:
+      'https://api.gtfs-data.jp/v2/organizations/shinkikanko/feeds/limonbus/files/feed.zip?rid=current',
+    sourceName: 'GTFSデータリポジトリ 神姫観光 LIMON GTFS-JP',
+    hasGtfsRt: false,
+  },
+  {
+    id: 'koyasan_rinkan',
+    regionId: 'kansai',
+    areaId: 'wakayama',
+    nameJa: '南海りんかんバス（高野山内路線）',
+    nameZh: '南海林間巴士（世界遺產 高野山奧之院・壇上伽藍）',
+    nameEn: 'Nankai Rinkan Bus (Koyasan)',
+    color: '#D97706',
+    gtfsUrl:
+      'https://api.gtfs-data.jp/v2/organizations/rinkan/feeds/koyasan/files/feed.zip?rid=current',
+    sourceName: 'GTFSデータリポジトリ 南海りんかんバス GTFS-JP',
+    hasGtfsRt: false,
+  },
+  {
+    id: 'meiko_shirahama',
+    regionId: 'kansai',
+    areaId: 'wakayama',
+    nameJa: '明光バス（南紀白浜・アドベンチャーワールド）',
+    nameZh: '明光巴士（南紀白濱溫泉・冒險大世界・圓月島・三段壁）',
+    nameEn: 'Meiko Bus (Shirahama)',
+    color: '#0284C7',
+    gtfsUrl:
+      'https://api.gtfs-data.jp/v2/organizations/meikobus/feeds/meikobus/files/feed.zip?rid=current',
+    sourceName: 'GTFSデータリポジトリ 明光バス GTFS-JP',
+    hasGtfsRt: false,
+  },
+  {
+    id: 'kumano_nankai',
+    regionId: 'kansai',
+    areaId: 'wakayama',
+    nameJa: '熊野御坊南海バス（熊野古道・那智の滝・新宮）',
+    nameZh: '熊野御坊南海巴士（熊野本宮大社・那智瀑布・熊野古道）',
+    nameEn: 'Kumano Gobo Nankai Bus',
+    color: '#0D9488',
+    gtfsUrl:
+      'https://api.gtfs-data.jp/v2/organizations/kumanogobobus/feeds/kumanogobobus_kumano/files/feed.zip?rid=current',
+    sourceName: 'GTFSデータリポジトリ 熊野御坊南海バス GTFS-JP',
+    hasGtfsRt: false,
+  },
+  {
+    id: 'kobe_shiokaze',
+    regionId: 'kansai',
+    areaId: 'hyogo',
+    nameJa: '神戸市コミュニティバス（しおかぜ等）',
+    nameZh: '神戶市社區巴士（舞子・垂水周邊）',
+    nameEn: 'Kobe Shiokaze Community Bus',
+    color: '#2563EB',
+    gtfsUrl:
+      'https://api.gtfs-data.jp/v2/organizations/kobecity/feeds/kobe-shiokaze/files/feed.zip?rid=current',
+    sourceName: 'GTFSデータリポジトリ 神戸市 GTFS-JP',
+    hasGtfsRt: false,
+  },
+  {
+    id: 'akashi_taco',
+    regionId: 'kansai',
+    areaId: 'hyogo',
+    nameJa: '明石市コミュニティバス たこバス',
+    nameZh: '明石市章魚巴士（明石海峽・魚之棚周邊）',
+    nameEn: 'Akashi Taco Bus',
+    color: '#E11D48',
+    gtfsUrl:
+      'https://api.gtfs-data.jp/v2/organizations/akashicity/feeds/tacobustacobusmini/files/feed.zip?rid=current',
+    sourceName: 'GTFSデータリポジトリ 明石市たこバス GTFS-JP',
+    hasGtfsRt: false,
+  },
+  {
+    id: 'awaji_bus',
+    regionId: 'kansai',
+    areaId: 'hyogo',
+    nameJa: '淡路市生活観光バス あわ神あわ姫バス',
+    nameZh: '淡路島生活觀光巴士（淡路夢舞台・二次元之森周邊）',
+    nameEn: 'Awaji Island Bus',
+    color: '#0891B2',
+    gtfsUrl:
+      'https://api.gtfs-data.jp/v2/organizations/awajicity/feeds/awajinawahimebus/files/feed.zip?rid=current',
+    sourceName: 'GTFSデータリポジトリ 淡路市 GTFS-JP',
+    hasGtfsRt: false,
+  },
+  {
+    id: 'nishinomiya_sakura',
+    regionId: 'kansai',
+    areaId: 'hyogo',
+    nameJa: '西宮市 さくらやまなみバス（有馬温泉・西宮北口）',
+    nameZh: '西宮櫻花山並巴士（西宮北口 ⇄ 有馬溫泉）',
+    nameEn: 'Nishinomiya Sakura Yamanami Bus',
+    color: '#EC4899',
+    gtfsUrl:
+      'https://api.gtfs-data.jp/v2/organizations/nishinomiyacity/feeds/sakurayamanami/files/feed.zip?rid=current',
+    sourceName: 'GTFSデータリポジトリ 西宮市さくらやまなみバス GTFS-JP',
+    hasGtfsRt: false,
+  },
+  {
+    id: 'yamatokoriyama_kingyo',
+    regionId: 'kansai',
+    areaId: 'osaka_kyoto',
+    nameJa: '大和郡山市コミュニティバス（元気城下町号）',
+    nameZh: '奈良大和郡山社區巴士（郡山城・金魚之鄉）',
+    nameEn: 'Yamatokoriyama Community Bus',
+    color: '#EA580C',
+    gtfsUrl:
+      'https://api.gtfs-data.jp/v2/organizations/yamatokoriyamacity/feeds/kingyobus/files/feed.zip?rid=current',
+    sourceName: 'GTFSデータリポジトリ 大和郡山市 GTFS-JP',
+    hasGtfsRt: false,
+  },
+  ...(ODPT_TOKEN
+    ? [
+        {
+          id: 'kyoto_city_bus',
+          regionId: 'kansai',
+          areaId: 'osaka_kyoto',
+          nameJa: '京都市営バス',
+          nameZh: '京都市營巴士（ODPT 授權）',
+          nameEn: 'Kyoto City Bus',
+          color: '#16A34A',
+          gtfsUrl: `https://api.odpt.org/api/v4/files/odpt/KyotoMunicipalTransportation/Kyoto_City_Bus_GTFS.zip?acl:consumerKey=${encodeURIComponent(ODPT_TOKEN)}`,
+          sourceName: 'ODPT 京都市交通局 市バス GTFS-JP',
+          hasGtfsRt: false,
+        },
+        {
+          id: 'kyoto_subway',
+          regionId: 'kansai',
+          areaId: 'osaka_kyoto',
+          nameJa: '京都市営地下鉄（烏丸線・東西線）',
+          nameZh: '京都市營地下鐵（ODPT 授權）',
+          nameEn: 'Kyoto Municipal Subway',
+          color: '#15803D',
+          routeTypeOverride: 1,
+          gtfsUrl: `https://api.odpt.org/api/v4/files/odpt/KyotoMunicipalTransportation/Kyoto_City_Subway_GTFS.zip?acl:consumerKey=${encodeURIComponent(ODPT_TOKEN)}`,
+          sourceName: 'ODPT 京都市交通局 地下鉄 GTFS-JP',
+          hasGtfsRt: false,
+        },
+      ]
+    : []),
+];
+
+export const KANSAI_REALTIME_FEEDS = [];

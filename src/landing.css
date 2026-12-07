@@ -1,0 +1,134 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'PingFang TC', 'Hiragino Sans', 'Noto Sans CJK TC', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Inline SVG animated transit pulses */
+@keyframes route-pulse {
+  0% {
+    stroke-dashoffset: 180;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes route-pulse-reverse {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 180;
+    opacity: 0;
+  }
+}
+
+@keyframes gps-breathe {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes hub-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.18);
+  }
+}
+
+.transit-pulse {
+  stroke-dasharray: 22 158;
+  animation: route-pulse 3.4s linear infinite;
+}
+
+.transit-pulse-slow {
+  stroke-dasharray: 26 154;
+  animation: route-pulse 4.6s linear infinite;
+}
+
+.transit-pulse-alt {
+  stroke-dasharray: 18 162;
+  animation: route-pulse-reverse 4s linear infinite;
+}
+
+.transit-pulse-delay-1 {
+  animation-delay: -1.1s;
+}
+
+.transit-pulse-delay-2 {
+  animation-delay: -2.3s;
+}
+
+.transit-pulse-delay-3 {
+  animation-delay: -3.1s;
+}
+
+.gps-dot-ring {
+  animation: gps-breathe 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.hub-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hub-glow 2.8s ease-in-out infinite;
+}
+
+.transit-grid-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.22) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .transit-pulse,
+  .transit-pulse-slow,
+  .transit-pulse-alt,
+  .gps-dot-ring,
+  .hub-halo {
+    animation: none;
+  }
+}

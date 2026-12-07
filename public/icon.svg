@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="JPBus 北海道">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="badge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+  </defs>
+  <!-- Dark slate rounded background -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <!-- Sky-to-blue gradient badge matching HeaderBar branding -->
+  <rect x="72" y="72" width="368" height="368" rx="84" fill="url(#badge)" />
+  <!-- Clean front-facing bus icon -->
+  <rect x="148" y="132" width="216" height="218" rx="34" fill="#ffffff" />
+  <!-- Destination header strip -->
+  <rect x="196" y="152" width="120" height="16" rx="8" fill="#0f172a" opacity="0.85" />
+  <!-- Windshield -->
+  <rect x="172" y="182" width="168" height="84" rx="14" fill="#0284c7" />
+  <!-- Headlights -->
+  <circle cx="192" cy="306" r="14" fill="#0f172a" />
+  <circle cx="320" cy="306" r="14" fill="#0f172a" />
+  <!-- Center grille accent -->
+  <rect x="226" y="300" width="60" height="12" rx="6" fill="#38bdf8" />
+  <!-- Bus wheels -->
+  <rect x="170" y="346" width="36" height="34" rx="10" fill="#ffffff" />
+  <rect x="306" y="346" width="36" height="34" rx="10" fill="#ffffff" />
+  <!-- Live GPS emerald dot -->
+  <circle cx="384" cy="128" r="24" fill="#10b981" stroke="#0f172a" stroke-width="10" />
+</svg>

@@ -1,0 +1,41 @@
+{
+  "name": "jpbus",
+  "version": "1.0.0",
+  "description": "日本公車動態查詢系統 (Japan Bus Real-Time Status System — Hokkaido Edition)",
+  "type": "module",
+  "scripts": {
+    "ingest": "node --no-warnings server/ingest.mjs",
+    "ingest:hokkaido": "node --no-warnings server/ingest.mjs hokkaido",
+    "ingest:food": "node --no-warnings server/ingest_food.mjs",
+    "server": "node --no-warnings server/index.mjs",
+    "dev:client": "vite",
+    "dev": "concurrently -n API,WEB -c cyan,green \"npm run server\" \"npm run dev:client\"",
+    "test": "node --no-warnings --test tests/*.test.mjs",
+    "build": "tsc -b && vite build",
+    "start": "NODE_ENV=production node --no-warnings server/index.mjs"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "compression": "^1.8.2",
+    "cors": "^2.8.5",
+    "csv-parse": "^5.6.0",
+    "express": "^5.1.0",
+    "gtfs-realtime-bindings": "^1.1.1",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.7",
+    "@types/leaflet": "^1.9.18",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}

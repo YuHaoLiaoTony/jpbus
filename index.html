@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JPBus 北海道｜公車・JR・地下鐵即時動態與跨運具路線規劃</title>
+    <meta
+      name="description"
+      content="專為台灣與香港自由行旅客打造的北海道交通查詢平台。繁體中文一站整合全道 29 家公車、機場連絡巴士、JR 北海道特急、札幌地下鐵與市電即時動態與跨運具轉乘規劃。"
+    />
+    <meta property="og:title" content="JPBus 北海道｜公車・JR・地下鐵即時動態與跨運具路線規劃" />
+    <meta
+      property="og:description"
+      content="免切多個日文官網，繁體中文直接查即時到站、跨運具轉乘、新千歲機場連絡巴士與近 5,000 家美食周邊交通。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jpbus.ai.mdevs.uk/" />
+    <meta property="og:image" content="https://jpbus.ai.mdevs.uk/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://jpbus.ai.mdevs.uk/og-image.png" />
+    <link rel="canonical" href="https://jpbus.ai.mdevs.uk/" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="JPBus 北海道" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="stylesheet" href="/src/landing.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-sky-200 selection:text-slate-900">
+    <!-- 1. Top Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur border-b border-slate-800/80 text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="/" class="flex items-center gap-2.5 group shrink-0">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-sm shadow-sky-500/20">
+            <svg viewBox="0 0 24 24" class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 6v6" />
+              <path d="M15 6v6" />
+              <path d="M2 12h19.6" />
+              <path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3" />
+              <circle cx="7" cy="18" r="2" />
+              <path d="M9 18h5" />
+              <circle cx="16" cy="18" r="2" />
+            </svg>
+          </span>
+          <span class="flex flex-col leading-tight">
+            <span class="font-bold text-base tracking-tight text-white">JPBus 北海道</span>
+            <span class="text-[10px] text-slate-400 hidden sm:inline">公車・JR・地鐵即時動態</span>
+          </span>
+        </a>
+
+        <nav aria-label="主導覽" class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+          <a href="#features" class="hover:text-white transition-colors">核心功能</a>
+          <a href="#steps" class="hover:text-white transition-colors">使用步驟</a>
+          <a href="#coverage" class="hover:text-white transition-colors">涵蓋地區</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <a
+            href="/app?tab=routes"
+            class="hidden sm:inline-flex items-center text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-800/80 transition-colors"
+          >
+            公車動態
+          </a>
+          <a
+            href="/app?tab=plan"
+            class="inline-flex items-center gap-1.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-sm shadow-sky-500/25 transition-colors"
+          >
+            開啟工具 <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. Hero Section -->
+      <section class="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-900 text-white border-b border-slate-800">
+        <div class="absolute inset-0 transit-grid-bg opacity-40 pointer-events-none" aria-hidden="true"></div>
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 lg:pt-16 lg:pb-20">
+          <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            <!-- Left Copy & CTAs -->
+            <div class="lg:col-span-6 space-y-6">
+              <div class="inline-flex items-center gap-2 rounded-full bg-slate-800/90 border border-slate-700/80 px-3.5 py-1.5 text-xs font-semibold text-sky-200">
+                <span class="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                  <span class="gps-dot-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                </span>
+                <span>北海道全道 29 家公車・JR・地鐵・機場巴士</span>
+              </div>
+
+              <h1 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold tracking-tight leading-[1.18] text-white">
+                北海道自由行，
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-sky-200 to-emerald-300 mt-1">
+                  一頁看懂所有公車與火車
+                </span>
+              </h1>
+
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+                免切多個日文官網，繁體中文直接查即時到站、跨運具轉乘、新千歲機場連絡巴士與近 5,000 家美食周邊交通。
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="/app?tab=plan"
+                  class="inline-flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm sm:text-base px-5 py-3 rounded-xl shadow-lg shadow-sky-500/20 transition-colors"
+                >
+                  立即規劃路線 <span aria-hidden="true">→</span>
+                </a>
+                <a
+                  href="/app?tab=routes"
+                  class="inline-flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm px-4 py-3 rounded-xl transition-colors"
+                >
+                  查公車動態
+                </a>
+                <a
+                  href="/app?tab=trains"
+                  class="inline-flex items-center justify-center bg-slate-800/60 hover:bg-slate-700 text-slate-200 border border-slate-700/80 font-semibold text-sm px-4 py-3 rounded-xl transition-colors"
+                >
+                  JR・地鐵時刻
+                </a>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-slate-400">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  免下載 App・支援手機 PWA
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                  繁中＋日文站名對照
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                  免費使用・零廣告干擾
+                </span>
+              </div>
+            </div>
+
+            <!-- Right Visual: Inline SVG Hokkaido Schematic Map + Pure CSS Mini Itinerary Card -->
+            <div class="lg:col-span-6">
+              <div class="relative rounded-2xl bg-slate-950/90 border border-slate-800 p-3 sm:p-4 shadow-2xl shadow-slate-950/70">
+                <!-- Schematic Header Strip -->
+                <div class="flex items-center justify-between text-[11px] text-slate-400 px-1 pb-2.5 border-b border-slate-800/90">
+                  <span class="font-semibold tracking-wider uppercase text-slate-300">
+                    Hokkaido Transit Schematic
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 text-emerald-300 font-semibold tabular-nums">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    GTFS-RT / 時刻同步中
+                  </span>
+                </div>
+
+                <!-- 100% Inline SVG Railway Poster Schematic -->
+                <div class="mt-2 rounded-xl bg-slate-900/70 border border-slate-800/80 overflow-hidden">
+                  <svg
+                    viewBox="0 0 420 260"
+                    class="w-full h-auto block"
+                    role="img"
+                    aria-label="北海道主要交通幹線示意圖：以札幌為核心連結小樽、旭川、帶廣、新千歲機場與函館"
+                  >
+                    <defs>
+                      <linearGradient id="hokkaido-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#0f172a" />
+                        <stop offset="100%" stop-color="#1e293b" />
+                      </linearGradient>
+                      <filter id="line-glow" x="-20%" y="-20%" width="140%" height="140%">
+                        <feGaussianBlur stdDeviation="2.5" result="blur" />
+                        <feMerge>
+                          <feMergeNode in="blur" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+                    </defs>
+
+                    <!-- Poster Backdrop -->
+                    <rect width="420" height="260" fill="url(#hokkaido-bg)" />
+
+                    <!-- Stylized Hokkaido Island Silhouette -->
+                    <path
+                      d="M 218 20 L 254 46 L 316 86 L 386 112 L 396 138 L 352 162 L 316 196 L 260 218 L 222 198 L 166 206 L 128 242 L 72 246 L 56 218 L 90 192 L 74 152 L 106 108 L 164 90 L 194 42 Z"
+                      fill="#1e293b"
+                      fill-opacity="0.55"
+                      stroke="#334155"
+                      stroke-width="1"
+                      stroke-linejoin="round"
+                    />
+
+                    <!-- Subtle Coordinate Hairlines -->
+                    <g stroke="#334155" stroke-opacity="0.3" stroke-width="0.75" stroke-dasharray="3 5">
+                      <line x1="0" y1="68" x2="420" y2="68" />
+                      <line x1="0" y1="134" x2="420" y2="134" />
+                      <line x1="0" y1="198" x2="420" y2="198" />
+                      <line x1="182" y1="0" x2="182" y2="260" />
+                    </g>
+
+                    <!-- Base Transit Trunk Lines (Static) -->
+                    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <!-- Sapporo -> Otaru (Sky) -->
+                      <path d="M 182 134 L 154 112 L 108 112" stroke="#0284c7" stroke-width="4" stroke-opacity="0.45" />
+                      <!-- Sapporo -> Asahikawa (Emerald) -->
+                      <path d="M 182 134 L 222 94 L 222 68 L 266 68" stroke="#059669" stroke-width="4" stroke-opacity="0.45" />
+                      <!-- Sapporo -> Obihiro (Teal) -->
+                      <path d="M 182 134 L 274 134 L 292 148 L 348 148" stroke="#0d9488" stroke-width="4" stroke-opacity="0.45" />
+                      <!-- Sapporo -> New Chitose Airport (Amber) -->
+                      <path d="M 182 134 L 218 170 L 218 192" stroke="#d97706" stroke-width="4.5" stroke-opacity="0.55" />
+                      <!-- Sapporo -> Hakodate (Indigo) -->
+                      <path d="M 182 134 L 182 178 L 138 222 L 94 222" stroke="#6366f1" stroke-width="4" stroke-opacity="0.45" />
+                    </g>
+
+                    <!-- Animated Glowing Pulses Moving Along Lines -->
+                    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#line-glow)">
+                      <path
+                        d="M 182 134 L 154 112 L 108 112"
+                        stroke="#7dd3fc"
+                        stroke-width="3.5"
+                        pathLength="180"
+                        class="transit-pulse"
+                      />
+                      <path
+                        d="M 182 134 L 222 94 L 222 68 L 266 68"
+                        stroke="#34d399"
+                        stroke-width="3.5"
+                        pathLength="180"
+                        class="transit-pulse-slow transit-pulse-delay-1"
+                      />
+                      <path
+                        d="M 182 134 L 274 134 L 292 148 L 348 148"
+                        stroke="#5eead4"
+                        stroke-width="3.5"
+                        pathLength="180"
+                        class="transit-pulse-slow transit-pulse-delay-2"
+                      />
+                      <path
+                        d="M 182 134 L 218 170 L 218 192"
+                        stroke="#fbbf24"
+                        stroke-width="4"
+                        pathLength="180"
+                        class="transit-pulse"
+                      />
+                      <path
+                        d="M 182 134 L 182 178 L 138 222 L 94 222"
+                        stroke="#a5b4fc"
+                        stroke-width="3.5"
+                        pathLength="180"
+                        class="transit-pulse-alt transit-pulse-delay-3"
+                      />
+                    </g>
+
+                    <!-- Station Nodes -->
+                    <!-- Otaru -->
+                    <circle cx="108" cy="112" r="5" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />
+                    <text x="98" y="108" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="700">小樽</text>
+                    <text x="98" y="121" text-anchor="end" fill="#94a3b8" font-size="8.5">快速 32分</text>
+
+                    <!-- Asahikawa -->
+                    <circle cx="266" cy="68" r="5.5" fill="#0f172a" stroke="#34d399" stroke-width="2.5" />
+                    <text x="278" y="65" fill="#e2e8f0" font-size="11.5" font-weight="700">旭川</text>
+                    <text x="278" y="78" fill="#94a3b8" font-size="8.5">特急・道北</text>
+
+                    <!-- Obihiro -->
+                    <circle cx="348" cy="148" r="5" fill="#0f172a" stroke="#2dd4bf" stroke-width="2.5" />
+                    <text x="348" y="135" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="700">帶廣</text>
+                    <text x="348" y="167" text-anchor="middle" fill="#94a3b8" font-size="8.5">十勝・道東</text>
+
+                    <!-- New Chitose Airport -->
+                    <circle cx="218" cy="192" r="5.5" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5" />
+                    <text x="230" y="191" fill="#fde68a" font-size="11.5" font-weight="700">新千歲機場</text>
+                    <text x="230" y="204" fill="#94a3b8" font-size="8.5">快速・機場巴士</text>
+
+                    <!-- Hakodate -->
+                    <circle cx="94" cy="222" r="5.5" fill="#0f172a" stroke="#818cf8" stroke-width="2.5" />
+                    <text x="82" y="220" text-anchor="end" fill="#e2e8f0" font-size="11.5" font-weight="700">函館</text>
+                    <text x="82" y="233" text-anchor="end" fill="#94a3b8" font-size="8.5">特急北斗・市電</text>
+
+                    <!-- Sapporo Central Hub -->
+                    <circle cx="182" cy="134" r="14" fill="#38bdf8" fill-opacity="0.22" class="hub-halo" />
+                    <circle cx="182" cy="134" r="7.5" fill="#ffffff" stroke="#0284c7" stroke-width="3" />
+                    <rect x="115" y="138" width="52" height="22" rx="6" fill="#0f172a" fill-opacity="0.92" stroke="#38bdf8" stroke-width="1" />
+                    <text x="141" y="153" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">札幌</text>
+
+                    <!-- Mini Legend -->
+                    <g font-size="8.5" fill="#94a3b8">
+                      <rect x="14" y="14" width="124" height="22" rx="6" fill="#0f172a" fill-opacity="0.82" stroke="#334155" stroke-width="0.8" />
+                      <circle cx="26" cy="25" r="3" fill="#38bdf8" />
+                      <text x="34" y="28" fill="#cbd5e1" font-weight="600">公車・地鐵・JR 轉乘網</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- Overlapping/Bottom Pure-CSS Miniature Itinerary Preview Card -->
+                <div class="relative -mt-4 mx-2 sm:mx-3 rounded-xl bg-white text-slate-900 p-3.5 shadow-xl border border-slate-200">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-1.5 font-extrabold text-slate-900">
+                      <span>札幌大通</span>
+                      <span class="text-sky-600" aria-hidden="true">➔</span>
+                      <span>新千歲機場</span>
+                    </div>
+                    <span class="inline-flex items-center rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 text-[11px] font-bold">
+                      免轉乘
+                    </span>
+                  </div>
+                  <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                    <div class="flex items-center gap-1.5">
+                      <span class="inline-flex items-center rounded-md bg-amber-500 text-white font-bold text-[10px] px-1.5 py-0.5">
+                        機場巴士
+                      </span>
+                      <span class="font-semibold text-slate-800">北都機場巴士直達</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 font-bold tabular-nums">
+                      <span class="text-slate-900">68 分</span>
+                      <span class="text-slate-300" aria-hidden="true">·</span>
+                      <span class="text-sky-700">¥1,300</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Bento KPI Grid -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 -mt-8 relative z-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-white border border-slate-200/90 p-5 shadow-sm">
+            <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+              29 <span class="text-base font-bold text-sky-600">家</span>
+            </div>
+            <div class="mt-1.5 text-xs font-bold text-slate-800">公車・市電・機場巴士</div>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+              涵蓋 JR 北海道巴士、北海道中央巴士、北都交通、函館巴士、道北巴士等全道業者。
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200/90 p-5 shadow-sm">
+            <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+              25 <span class="text-base font-bold text-emerald-600">條</span>
+            </div>
+            <div class="mt-1.5 text-xs font-bold text-slate-800">鐵道與軌道系統</div>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+              整合 JR 北海道特急・快速・普通、道南漁火鐵道、札幌地下鐵三線與路面電車。
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200/90 p-5 shadow-sm">
+            <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+              5,000<span class="text-sky-600">+</span>
+            </div>
+            <div class="mt-1.5 text-xs font-bold text-slate-800">離線景點與美食地標</div>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+              內建景點、百貨、超市、拉麵／湯咖哩／海鮮名店，輸入台灣常用俗稱就能直接搜。
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200/90 p-5 shadow-sm">
+            <div class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 tabular-nums">
+              111 <span class="text-base font-bold text-slate-600">kB</span>
+            </div>
+            <div class="mt-1.5 text-xs font-bold text-slate-800">漫遊 eSIM 友善輕量架構</div>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+              降速 <span class="font-semibold tabular-nums text-slate-700">128 kbps</span> 依然順暢查詢；免註冊帳號、無彈跳廣告。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Feature Showcase (4 Cards with Pure-CSS Miniature UI Previews) -->
+      <section id="features" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <div class="max-w-2xl">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-600">Core Features</div>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            專為北海道自由行打造的四大核心工具
+          </h2>
+          <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+            從行前排行程到站在雪地公車站牌等車，每一個畫面都為手機單手操作與快速判讀而設計。
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Feature 1: Multi-modal Trip Planner -->
+          <article class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center rounded-lg bg-sky-50 text-sky-700 border border-sky-200/80 px-2.5 py-1 text-xs font-bold">
+                  跨運具路線規劃
+                </span>
+                <span class="text-[11px] text-slate-400 font-medium">公車 × JR × 地鐵 × 步行</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-slate-900">多條件排序，轉乘與票價一目了然</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                自動串聯不同業者的公車與鐵道，提供類似 Google Maps 的偏好切換，一眼比對總時間、轉乘次數與預估車資。
+              </p>
+
+              <!-- Pure-CSS Mini UI Preview -->
+              <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200/90 p-3.5 space-y-3">
+                <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                  <span class="rounded-full bg-sky-600 text-white px-2.5 py-1">最佳路線</span>
+                  <span class="rounded-full bg-white text-slate-600 border border-slate-200 px-2.5 py-1">最少轉乘</span>
+                  <span class="rounded-full bg-white text-slate-600 border border-slate-200 px-2.5 py-1">步行最短</span>
+                  <span class="rounded-full bg-white text-slate-600 border border-slate-200 px-2.5 py-1">票價最省</span>
+                </div>
+                <div class="rounded-lg bg-white border border-slate-200/80 p-3">
+                  <div class="flex items-center justify-between text-xs">
+                    <div class="flex items-center gap-1.5 font-bold">
+                      <span class="rounded bg-blue-600 text-white px-1.5 py-0.5 text-[11px]">發42</span>
+                      <span class="text-slate-400" aria-hidden="true">➔</span>
+                      <span class="rounded bg-emerald-600 text-white px-1.5 py-0.5 text-[11px]">西21</span>
+                      <span class="text-slate-500 font-medium text-[11px] ml-1">宮之澤轉乘</span>
+                    </div>
+                    <span class="font-extrabold text-slate-900 tabular-nums">34 分 · ¥440</span>
+                  </div>
+                  <div class="mt-2 h-1.5 rounded-full bg-slate-100 overflow-hidden flex">
+                    <span class="w-[46%] bg-blue-500"></span>
+                    <span class="w-[10%] bg-slate-300"></span>
+                    <span class="w-[44%] bg-emerald-500"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <a
+                href="/app?tab=plan"
+                class="inline-flex items-center gap-1 text-sm font-bold text-sky-700 hover:text-sky-600"
+              >
+                開啟跨運具路線規劃 <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Feature 2: Live Bus Tracking & Stop Board -->
+          <article class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80 px-2.5 py-1 text-xs font-bold">
+                  公車即時追蹤與站牌看板
+                </span>
+                <span class="text-[11px] text-slate-400 font-medium">GTFS-RT + SSE 即時推送</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-slate-900">雪地等車免盲猜，進站倒數自動更新</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                整合北海道即時公車 GPS 與時刻推估，打開站牌電子看板就能掌握各路線即將進站班次，透過 SSE 自動刷新。
+              </p>
+
+              <!-- Pure-CSS Mini UI Preview -->
+              <div class="mt-4 rounded-xl bg-slate-900 text-white border border-slate-800 p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="inline-flex items-center gap-2 font-bold text-emerald-300">
+                    <span class="relative flex h-2 w-2" aria-hidden="true">
+                      <span class="gps-dot-ring absolute inline-flex h-full w-full rounded-full bg-emerald-400"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                    </span>
+                    GPS 即時 · 3 分鐘進站
+                  </span>
+                  <span class="rounded bg-slate-800 border border-slate-700 px-1.5 py-0.5 text-[10px] text-slate-300">
+                    SSE 自動推送
+                  </span>
+                </div>
+                <div class="rounded-lg bg-slate-800/80 px-3 py-2 flex items-center justify-between text-xs">
+                  <div>
+                    <div class="font-bold text-white">大通公園前 · 往手稻方向</div>
+                    <div class="text-[11px] text-slate-400">JR 北海道巴士 · 路線 55</div>
+                  </div>
+                  <div class="text-right tabular-nums">
+                    <div class="font-extrabold text-emerald-300">3 分</div>
+                    <div class="text-[10px] text-slate-400">前一站出發</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center gap-4">
+              <a
+                href="/app?tab=routes"
+                class="inline-flex items-center gap-1 text-sm font-bold text-emerald-700 hover:text-emerald-600"
+              >
+                查公車動態 <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="/app?tab=stops"
+                class="inline-flex items-center gap-1 text-sm font-bold text-slate-700 hover:text-slate-900"
+              >
+                開站牌電子看板 <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Feature 3: JR Hokkaido, Sapporo Subway & Tram -->
+          <article class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200/80 px-2.5 py-1 text-xs font-bold">
+                  JR 北海道・札幌地鐵與市電
+                </span>
+                <span class="text-[11px] text-slate-400 font-medium">388 座車站時刻表</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-slate-900">特急直達、月台方向與轉乘周邊公車</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                內建 JR 北海道主要幹線、快速 Airport、道南漁火鐵道與札幌地下鐵三線時刻表，下車一鍵查車站周邊公車。
+              </p>
+
+              <!-- Pure-CSS Mini UI Preview -->
+              <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200/90 p-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="rounded-md bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5">特急</span>
+                    <span class="text-xs font-extrabold text-slate-900">特急北斗 6 號</span>
+                  </div>
+                  <span class="rounded-md bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 text-[10px] font-bold">
+                    全車指定席
+                  </span>
+                </div>
+                <div class="mt-2.5 flex items-center justify-between gap-2 rounded-lg bg-white border border-slate-200/80 px-3 py-2 text-xs tabular-nums">
+                  <span class="font-bold text-slate-900">札幌 <span class="text-sky-700">08:43</span></span>
+                  <span class="text-slate-400" aria-hidden="true">➔</span>
+                  <span class="font-bold text-slate-900">函館 <span class="text-indigo-700">12:18</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <a
+                href="/app?tab=trains"
+                class="inline-flex items-center gap-1 text-sm font-bold text-indigo-700 hover:text-indigo-600"
+              >
+                查 JR・地鐵與市電時刻 <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Feature 4: Taiwan Alias Search + JST Time Preview -->
+          <article class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center rounded-lg bg-amber-50 text-amber-800 border border-amber-200/80 px-2.5 py-1 text-xs font-bold">
+                  台灣旅客俗稱搜尋＋JST 模擬
+                </span>
+                <span class="text-[11px] text-slate-400 font-medium">出發前也能排班表</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-slate-900">不懂日文也能搜，深夜排行程直接預覽</h3>
+              <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                直接輸入台灣常用別名與簡寫即可找到目標景點或路線；半夜在台灣規劃行程，也能切換日本時間預覽隔日早尖峰班次。
+              </p>
+
+              <!-- Pure-CSS Mini UI Preview -->
+              <div class="mt-4 rounded-xl bg-slate-50 border border-slate-200/90 p-3.5 space-y-2.5">
+                <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                  <span class="text-[11px] font-bold text-slate-500 mr-1">熱門俗稱：</span>
+                  <span class="rounded-lg bg-white border border-slate-200 px-2.5 py-1 font-semibold text-slate-800">白色戀人</span>
+                  <span class="rounded-lg bg-white border border-slate-200 px-2.5 py-1 font-semibold text-slate-800">北西17</span>
+                  <span class="rounded-lg bg-white border border-slate-200 px-2.5 py-1 font-semibold text-slate-800">唐吉訶德</span>
+                </div>
+                <div class="flex items-center justify-between rounded-lg bg-amber-50/90 border border-amber-200 px-3 py-2 text-xs">
+                  <span class="font-bold text-amber-900">JST 時刻預覽模式</span>
+                  <span class="font-bold text-amber-800 tabular-nums">平日 08:15 早尖峰</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <a
+                href="/app?tab=plan"
+                class="inline-flex items-center gap-1 text-sm font-bold text-amber-800 hover:text-amber-700"
+              >
+                立即試搜景點與時刻預覽 <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. 3-Step Quick Start Flow (Pure Inline SVG Steps, No Mermaid.js) -->
+      <section id="steps" class="bg-white border-y border-slate-200/90 py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+          <div class="text-center max-w-2xl mx-auto">
+            <div class="text-xs font-bold uppercase tracking-wider text-sky-600">Quick Start</div>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+              三步驟上手北海道交通查詢
+            </h2>
+            <p class="mt-2 text-sm text-slate-600">
+              從行前規劃到當地候車，一分鐘內就能完成所有交通確認。
+            </p>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-11 gap-4 items-stretch">
+            <!-- Step 01 -->
+            <div class="md:col-span-3 rounded-2xl bg-slate-50 border border-slate-200 p-5 flex flex-col">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold tracking-wider text-sky-700 bg-sky-100 px-2.5 py-1 rounded-lg tabular-nums">
+                  01
+                </span>
+                <svg viewBox="0 0 24 24" class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </div>
+              <h3 class="mt-4 text-base font-extrabold text-slate-900">選起迄點</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                輸入中文景點、飯店、拉麵名店、車站或直接在地圖上點選出發與目的地。
+              </p>
+            </div>
+
+            <!-- Connector Arrow 1 -->
+            <div class="hidden md:flex md:col-span-1 items-center justify-center text-slate-300" aria-hidden="true">
+              <svg viewBox="0 0 36 24" class="w-8 h-6" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h26m0 0-7-6m7 6-7 6" />
+              </svg>
+            </div>
+
+            <!-- Step 02 -->
+            <div class="md:col-span-3 rounded-2xl bg-slate-50 border border-slate-200 p-5 flex flex-col">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg tabular-nums">
+                  02
+                </span>
+                <svg viewBox="0 0 24 24" class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M7 12h10m-7 6h4" />
+                </svg>
+              </div>
+              <h3 class="mt-4 text-base font-extrabold text-slate-900">依偏好排序</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                切換最佳路線、最少轉乘、步行最短或票價最省，行前也能模擬日本時間查班次。
+              </p>
+            </div>
+
+            <!-- Connector Arrow 2 -->
+            <div class="hidden md:flex md:col-span-1 items-center justify-center text-slate-300" aria-hidden="true">
+              <svg viewBox="0 0 36 24" class="w-8 h-6" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h26m0 0-7-6m7 6-7 6" />
+              </svg>
+            </div>
+
+            <!-- Step 03 -->
+            <div class="md:col-span-3 rounded-2xl bg-slate-50 border border-slate-200 p-5 flex flex-col">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold tracking-wider text-indigo-700 bg-indigo-100 px-2.5 py-1 rounded-lg tabular-nums">
+                  03
+                </span>
+                <svg viewBox="0 0 24 24" class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="6" y="2" width="12" height="20" rx="2.5" />
+                  <path stroke-linecap="round" d="M12 18h.01" />
+                </svg>
+              </div>
+              <h3 class="mt-4 text-base font-extrabold text-slate-900">現場盯即時看板</h3>
+              <p class="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                在站牌打開即時動態追蹤車輛位置；將網站加入手機主畫面（PWA），一鍵直開工具。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Hokkaido Coverage + Final CTA -->
+      <section id="coverage" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20 space-y-12">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-600">Regional Coverage</div>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            道央・道南・道北・道東全區域覆蓋
+          </h2>
+          <p class="mt-2 text-sm text-slate-600">
+            從札幌都會區通勤網到跨城特急與機場接駁，一頁整合北海道主要旅遊動線。
+          </p>
+
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-2xl bg-white border border-slate-200 p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-slate-900">道央</h3>
+                <span class="text-[11px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">核心樞紐</span>
+              </div>
+              <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                札幌・小樽・新千歲機場・定山溪・登別・洞爺湖・室蘭・苫小牧
+              </p>
+              <div class="mt-3 text-[11px] text-slate-400">
+                札幌地鐵／市電・JR 北海道巴士・中央巴士・北都・道南巴士
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-slate-900">道南</h3>
+                <span class="text-[11px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md">港城夜景</span>
+              </div>
+              <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                函館・五稜郭・大沼公園・函館機場・木古內・松前
+              </p>
+              <div class="mt-3 text-[11px] text-slate-400">
+                函館巴士即時動態・函館市電・道南漁火鐵道・JR 特急北斗
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-slate-900">道北</h3>
+                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">花田雪國</span>
+              </div>
+              <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                旭川・旭山動物園・美瑛・富良野・名寄・稚內・宗谷
+              </p>
+              <div class="mt-3 text-[11px] text-slate-400">
+                道北巴士・旭川電氣軌道・宗谷巴士・JR 宗谷／富良野線
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-white border border-slate-200 p-5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-slate-900">道東</h3>
+                <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md">大地秘境</span>
+              </div>
+              <p class="mt-2 text-xs text-slate-600 leading-relaxed">
+                帶廣・十勝・釧路・阿寒湖・網走・知床・根室
+              </p>
+              <div class="mt-3 text-[11px] text-slate-400">
+                十勝巴士・拓殖巴士・阿寒巴士・網走／斜里巴士・JR 根室／石北線
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final CTA Banner -->
+        <div class="rounded-3xl bg-slate-900 text-white p-7 sm:p-10 border border-slate-800 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="max-w-xl">
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+              準備好規劃下一趟北海道自由行了嗎？
+            </h2>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+              直接進入互動地圖與即時查詢介面，自由切換跨運具路線規劃、公車即時追蹤、站牌電子看板與鐵道時刻表。
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a
+              href="/app?tab=plan"
+              class="inline-flex items-center gap-1.5 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm px-5 py-3 rounded-xl transition-colors"
+            >
+              路線規劃 <span aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/app?tab=routes"
+              class="inline-flex items-center bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm px-4 py-3 rounded-xl transition-colors"
+            >
+              公車動態
+            </a>
+            <a
+              href="/app?tab=stops"
+              class="inline-flex items-center bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm px-4 py-3 rounded-xl transition-colors"
+            >
+              站牌看板
+            </a>
+            <a
+              href="/app?tab=trains"
+              class="inline-flex items-center bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm px-4 py-3 rounded-xl transition-colors"
+            >
+              JR・地鐵
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Data Sources Transparency Footer -->
+    <footer class="border-t border-slate-200 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-xs text-slate-500">
+        <div class="space-y-1">
+          <div class="font-bold text-slate-800">JPBus 北海道｜開放交通資料整合平台</div>
+          <p class="leading-relaxed">
+            資料來源：公共交通開放資料中心（ODPT）、GTFS-JP 標準靜態時刻表、GTFS-RT 即時車輛動態、北海道各巴士／鐵道業者公開資訊與 OpenStreetMap 地圖圖磚。實際發車與暴雪運休請以各業者現場公告為準。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 shrink-0 font-semibold text-slate-600">
+          <a href="/app?tab=plan" class="hover:text-sky-700">規劃工具</a>
+          <a href="/app?tab=routes" class="hover:text-sky-700">公車查詢</a>
+          <a href="/app?tab=stops" class="hover:text-sky-700">站牌看板</a>
+          <a href="/app?tab=trains" class="hover:text-sky-700">鐵道時刻</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
